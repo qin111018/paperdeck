@@ -1,0 +1,156 @@
+/* ============================================================
+   PaperDeck · packs.css —— 内置样式包
+   样式包 = 一组 --pd-* 变量（可选附带自定义 CSS 文本）
+   用法：<body data-pack="sepia">  或  PDFStudio.styles.apply('sepia')
+   ============================================================ */
+
+/* ---------- 1. 清爽白（默认） ---------- */
+body[data-pack="default"] {
+  --pd-accent: #2f6fed;
+  --pd-accent-2: #1d55d0;
+  --pd-accent-soft: rgba(47, 111, 237, 0.1);
+  --pd-stage: #dfe3ec;
+  --pd-paper: #ffffff;
+}
+
+/* ---------- 2. 复古纸 ---------- */
+body[data-pack="sepia"] {
+  --pd-bg: #efe6d4;
+  --pd-bg-deep: #e5d9c1;
+  --pd-panel: #fbf5e7;
+  --pd-panel-2: #f6efdd;
+  --pd-panel-3: #efe6d1;
+  --pd-text: #2c2417;
+  --pd-text-2: #4d4232;
+  --pd-muted: #8b7c62;
+  --pd-border: #e2d6bd;
+  --pd-border-2: #d3c3a4;
+  --pd-accent: #a2662f;
+  --pd-accent-2: #864f20;
+  --pd-accent-soft: rgba(162, 102, 47, 0.12);
+  --pd-stage: #e6d9bf;
+  --pd-paper: #fdf8ec;
+  --pd-paper-shadow: 0 2px 6px rgba(90, 66, 30, 0.14), 0 20px 50px rgba(90, 66, 30, 0.2);
+  --pd-ink: #b4472e;
+}
+body[data-pack="sepia"] .pd-viewport {
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 250, 235, 0.7), transparent 65%);
+}
+
+/* ---------- 3. 深夜墨 ---------- */
+body[data-pack="midnight"] {
+  --pd-bg: #12151c;
+  --pd-bg-deep: #0c0f15;
+  --pd-panel: #191d26;
+  --pd-panel-2: #1f242f;
+  --pd-panel-3: #262c39;
+  --pd-text: #e9eef7;
+  --pd-text-2: #b9c3d4;
+  --pd-muted: #7c8798;
+  --pd-border: #262d3a;
+  --pd-border-2: #35405a;
+  --pd-accent: #4f9dff;
+  --pd-accent-2: #3686e8;
+  --pd-accent-soft: rgba(79, 157, 255, 0.16);
+  --pd-on-accent: #05121f;
+  --pd-stage: #0a0d13;
+  --pd-paper: #f6f5f1;
+  --pd-paper-shadow: 0 3px 10px rgba(0, 0, 0, 0.5), 0 26px 60px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+body[data-pack="midnight"] .pd-topbar { background: #14181f; border-bottom-color: #232935; }
+body[data-pack="midnight"] .pd-side { background: #14181f; border-right-color: #232935; }
+body[data-pack="midnight"] .pd-toolbar { background: #14181f; border-bottom-color: #232935; }
+body[data-pack="midnight"] .pd-btn { background: #1d222c; border-color: #2a323f; }
+body[data-pack="midnight"] .pd-btn:hover { background: #252c38; }
+body[data-pack="midnight"] .pd-btn-ghost { background: transparent; }
+body[data-pack="midnight"] .pd-scenes { background: #1c222b; }
+body[data-pack="midnight"] .pd-scene-btn:hover { background: #252c38; }
+body[data-pack="midnight"] .pd-empty-card { background: rgba(25, 29, 38, 0.9); }
+
+/* ---------- 4. 黑板粉笔 ---------- */
+body[data-pack="chalk"] {
+  --pd-bg: #123027;
+  --pd-bg-deep: #0d251e;
+  --pd-panel: #17392e;
+  --pd-panel-2: #1b4134;
+  --pd-panel-3: #214c3d;
+  --pd-text: #eaf6ec;
+  --pd-text-2: #c2ddc7;
+  --pd-muted: #8fb59a;
+  --pd-border: #245243;
+  --pd-border-2: #326954;
+  --pd-accent: #f2d06b;
+  --pd-accent-2: #e0bb4c;
+  --pd-accent-soft: rgba(242, 208, 107, 0.16);
+  --pd-on-accent: #17251c;
+  --pd-stage: #10291f;
+  --pd-paper: #fdfcf6;
+  --pd-paper-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 24px 60px rgba(0, 0, 0, 0.5);
+  --pd-ink: #ff6b5e;
+  color-scheme: dark;
+}
+body[data-pack="chalk"] .pd-topbar { background: #143429; border-bottom-color: #245243; }
+body[data-pack="chalk"] .pd-side { background: #143429; border-right-color: #245243; }
+body[data-pack="chalk"] .pd-toolbar { background: #143429; border-bottom-color: #245243; }
+body[data-pack="chalk"] .pd-btn { background: #1c4638; border-color: #2b5c4a; }
+body[data-pack="chalk"] .pd-btn:hover { background: #235442; }
+body[data-pack="chalk"] .pd-btn-ghost { background: transparent; }
+body[data-pack="chalk"] .pd-scenes { background: #1c4638; }
+body[data-pack="chalk"] .pd-scene-btn:hover { background: #235442; }
+body[data-pack="chalk"] .pd-scene-btn[aria-selected="true"] { background: #26503f; box-shadow: inset 0 0 0 1px #37715a; }
+body[data-pack="chalk"] .pd-viewport { background-image: radial-gradient(circle at 50% 0%, rgba(46, 106, 82, 0.35), transparent 70%); }
+body[data-pack="chalk"] .pd-empty-card { background: rgba(20, 52, 41, 0.92); }
+
+/* ---------- 5. 深海蓝 ---------- */
+body[data-pack="ocean"] {
+  --pd-bg: #eaf2f8;
+  --pd-panel: #ffffff;
+  --pd-panel-2: #f2f8fc;
+  --pd-panel-3: #e4eef6;
+  --pd-text: #0d2432;
+  --pd-text-2: #2c4b5e;
+  --pd-muted: #6d889a;
+  --pd-border: #d8e6f0;
+  --pd-border-2: #bfd5e4;
+  --pd-accent: #0f8fb8;
+  --pd-accent-2: #0a7699;
+  --pd-accent-soft: rgba(15, 143, 184, 0.12);
+  --pd-stage: #cfe3ee;
+  --pd-paper: #ffffff;
+  --pd-paper-shadow: 0 2px 6px rgba(12, 52, 74, 0.12), 0 20px 46px rgba(12, 52, 74, 0.18);
+  --pd-ink: #e0562f;
+}
+body[data-pack="ocean"] .pd-viewport {
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.65), transparent 60%),
+    linear-gradient(180deg, rgba(15, 143, 184, 0.06), transparent 40%);
+}
+
+/* ---------- 教室场景优先级保护 ----------
+   触控大屏需要深色底，浅色样式包不应把讲台照亮成白板。
+   深色系样式包（chalk）允许穿透。 */
+body[data-scene="classroom"][data-pack] {
+  --pd-panel: #141922;
+  --pd-panel-2: #1a2130;
+  --pd-panel-3: #202939;
+  --pd-text: #f2f5fb;
+  --pd-text-2: #c6cfdf;
+  --pd-muted: #8b96ab;
+  --pd-border: #232c3c;
+  --pd-stage: #070a10;
+  --pd-paper-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), 0 26px 70px rgba(0, 0, 0, 0.55);
+}
+body[data-scene="classroom"][data-pack="chalk"] {
+  --pd-panel: #17392e;
+  --pd-panel-2: #1b4134;
+  --pd-panel-3: #214c3d;
+  --pd-text: #eaf6ec;
+  --pd-text-2: #c2ddc7;
+  --pd-muted: #8fb59a;
+  --pd-border: #245243;
+  --pd-stage: #10291f;
+}
+body[data-scene="classroom"][data-pack="chalk"] .pd-topbar { background: #143429; }
+body[data-scene="classroom"][data-pack="midnight"] .pd-topbar { background: #14181f; }
+body[data-scene="classroom"][data-pack="sepia"] .pd-topbar { background: #1a1712; }
+body[data-scene="classroom"][data-pack="ocean"] .pd-topbar { background: #0d1a22; }

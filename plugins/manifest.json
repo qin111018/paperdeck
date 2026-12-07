@@ -1,0 +1,11 @@
+{
+  "name": "paperdeck-plugins",
+  "version": 1,
+  "note": "顺序即加载顺序；每个文件内部调用 PDFStudio.plugin({...})",
+  "plugins": [
+    "plugins/speaker-notes.js",
+    "plugins/text-insight.js",
+    "plugins/stamp-note.js",
+    "plugins/brand-packs.js"
+  ]
+}

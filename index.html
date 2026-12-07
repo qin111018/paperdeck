@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0d1017" />
+<meta name="description" content="PaperDeck — 办公/修改 + 教室讲台，双场景 PDF 阅览台，支持插件与样式包" />
+<title>PaperDeck · 多场景 PDF 阅览台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fed'/%3E%3Cpath d='M9 7h11l4 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3Cpath d='M11 15h10M11 19h7' stroke='%232f6fed' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/core.css" />
+<link rel="stylesheet" href="assets/css/office.css" />
+<link rel="stylesheet" href="assets/css/classroom.css" />
+<link rel="stylesheet" href="assets/css/packs.css" />
+</head>
+<body data-scene="office" data-pack="default" data-boot="pending">
+
+<div class="pd-app" id="pd-app">
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="pd-topbar">
+    <div class="pd-brand">
+      <span class="pd-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="8" fill="var(--pd-accent)"/><path d="M9 7h11l4 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z" fill="#fff" opacity=".95"/><path d="M11 15h10M11 19h7" stroke="var(--pd-accent)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span class="pd-brand-text">
+        <b>PaperDeck</b>
+        <i>多场景阅览台</i>
+      </span>
+    </div>
+
+    <nav class="pd-scenes" role="tablist" aria-label="场景切换">
+      <button class="pd-scene-btn" data-scene-btn="office" role="tab" aria-selected="true">
+        <span class="pd-scene-ico" data-icon="desk"></span>
+        <span class="pd-scene-txt"><b>办公 / 修改</b><i>阅读 · 批注 · 导出</i></span>
+      </button>
+      <button class="pd-scene-btn" data-scene-btn="classroom" role="tab" aria-selected="false">
+        <span class="pd-scene-ico" data-icon="board"></span>
+        <span class="pd-scene-txt"><b>教室讲台</b><i>触控 · 批注 · 演示</i></span>
+      </button>
+    </nav>
+
+    <div class="pd-docinfo" id="pd-docinfo">
+      <b id="pd-doc-name">未打开文档</b>
+      <i id="pd-doc-sub">拖入 PDF，或点击「打开」</i>
+    </div>
+
+    <div class="pd-topactions">
+      <button class="pd-btn pd-btn-ghost" id="pd-open-btn" title="打开 PDF（O）">
+        <span data-icon="folder"></span><em>打开</em>
+      </button>
+      <div class="pd-pop-host">
+        <button class="pd-btn pd-btn-ghost" id="pd-pack-btn" title="样式包">
+          <span data-icon="palette"></span><em>样式包</em>
+        </button>
+        <div class="pd-pop" id="pd-pack-pop"></div>
+      </div>
+      <div class="pd-pop-host">
+        <button class="pd-btn pd-btn-ghost" id="pd-plugin-btn" title="插件">
+          <span data-icon="plug"></span><em>插件</em>
+        </button>
+        <div class="pd-pop" id="pd-plugin-pop"></div>
+      </div>
+      <button class="pd-btn pd-btn-ghost pd-icon-only" id="pd-help-btn" title="快捷键与 API（?）"><span data-icon="help"></span></button>
+      <button class="pd-btn pd-btn-ghost pd-icon-only" id="pd-full-btn" title="全屏（F）"><span data-icon="expand"></span></button>
+    </div>
+  </header>
+
+  <div class="pd-body">
+
+    <!-- ============ 左侧栏（办公场景） ============ -->
+    <aside class="pd-side" id="pd-side">
+      <div class="pd-side-tabs" id="pd-side-tabs" role="tablist"></div>
+      <div class="pd-side-body" id="pd-side-body"></div>
+      <div class="pd-side-foot" id="pd-side-foot"></div>
+    </aside>
+
+    <!-- ============ 主舞台 ============ -->
+    <main class="pd-stage">
+      <div class="pd-toolbar" id="pd-toolbar" role="toolbar" aria-label="办公工具栏"></div>
+
+      <div class="pd-viewport" id="pd-viewport" tabindex="0">
+        <div class="pd-pages" id="pd-pages"></div>
+
+        <!-- 教室场景叠加层 -->
+        <div class="pd-overlay" id="pd-overlay" aria-hidden="true">
+          <canvas class="pd-laser" id="pd-laser"></canvas>
+          <div class="pd-spotlight" id="pd-spotlight"><i></i></div>
+          <div class="pd-curtain" id="pd-curtain"><div class="pd-curtain-hole"></div></div>
+          <canvas class="pd-loupe" id="pd-loupe"></canvas>
+        </div>
+
+        <div class="pd-empty" id="pd-empty">
+          <div class="pd-empty-card">
+            <div class="pd-empty-art" data-icon="book"></div>
+            <h1>打开一份 PDF，开始</h1>
+            <p>拖入文件 · 选择本地文件 · 或载入示例课件</p>
+            <div class="pd-empty-actions">
+              <button class="pd-btn pd-btn-primary" data-empty-act="open">选择 PDF 文件</button>
+              <button class="pd-btn" data-empty-act="demo">打开示例课件</button>
+            </div>
+            <p class="pd-empty-hint">支持快捷键：<kbd>O</kbd> 打开 · <kbd>←</kbd><kbd>→</kbd> 翻页 · <kbd>Ctrl</kbd>+滚轮 缩放</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 教室场景：底部批注条 -->
+      <div class="pd-classbar" id="pd-classbar"></div>
+    </main>
+  </div>
+
+  <!-- 拖放遮罩 -->
+  <div class="pd-drop" id="pd-drop"><div class="pd-drop-inner"><span data-icon="upload"></span><b>松手即可打开 PDF</b></div></div>
+  <input type="file" id="pd-file-input" accept="application/pdf,.pdf" hidden />
+
+  <div class="pd-toasts" id="pd-toasts" aria-live="polite"></div>
+  <div class="pd-modal-root" id="pd-modal-root"></div>
+
+  <div class="pd-boot" id="pd-boot">
+    <div class="pd-boot-inner">
+      <span class="pd-spinner"></span>
+      <b>正在装配阅览台…</b>
+    </div>
+  </div>
+</div>
+
+<!-- 内核 & 渲染引擎 -->
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="src/core/bus.js"></script>
+<script src="src/core/icons.js"></script>
+<script src="src/core/ui.js"></script>
+<script src="src/core/registry.js"></script>
+<script src="src/core/viewer.js"></script>
+<script src="src/core/annotations.js"></script>
+<script src="src/core/export.js"></script>
+<script src="src/core/api.js"></script>
+<script src="src/core/backend.js"></script>
+<script src="src/scenarios/office.js"></script>
+<script src="src/scenarios/classroom.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
